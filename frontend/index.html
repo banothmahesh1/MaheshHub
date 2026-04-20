@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaheshHub — Universal Media Downloader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="logo-icon">▶︎•၊၊||၊|။|||| | 𝄞  ♪</span>
+    MaheshHub
+  </a>
+  <nav class="nav-links">
+    <a href="#platforms">Platforms</a>
+    <a href="#features">Features</a>
+    <a href="#howto">How To</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#converter" class="nav-cta">Start Free</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Universal Media Downloader</div>
+  <h1>Download <span class="g1">Any Video,</span><br><span class="g2">Audio & Image</span></h1>
+  <p class="hero-sub">YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Pinterest and more. MP3, MP4, WAV, WEBM, PNG — all formats, zero ads.</p>
+
+  <div class="hero-platforms">
+    <span class="platform-badge"><span class="pb-icon">▶</span> YouTube</span>
+    <span class="platform-badge"><span class="pb-icon">📸</span> Instagram</span>
+    <span class="platform-badge"><span class="pb-icon">🎵</span> TikTok</span>
+    <span class="platform-badge"><span class="pb-icon">🐦</span> Twitter / X</span>
+    <span class="platform-badge"><span class="pb-icon">👤</span> Facebook</span>
+    <span class="platform-badge"><span class="pb-icon">🎬</span> Vimeo</span>
+    <span class="platform-badge"><span class="pb-icon">📌</span> Pinterest</span>
+    <span class="platform-badge"><span class="pb-icon">➕</span> +40 more</span>
+  </div>
+
+  <div class="trust-strip">
+    <div class="trust-item"><span class="tick">✓</span> No Sign-up</div>
+    <div class="trust-item"><span class="tick">✓</span> No Ads</div>
+    <div class="trust-item"><span class="tick">✓</span> No Tracking</div>
+    <div class="trust-item"><span class="tick">✓</span> 320Kbps Audio</div>
+    <div class="trust-item"><span class="tick">✓</span> 4K Video</div>
+    <div class="trust-item"><span class="tick">✓</span> Free Forever</div>
+  </div>
+</section>
+
+<section id="converter">
+  <div class="conv-card">
+
+    <div class="platform-tabs" id="platformTabs">
+      <button class="ptab active" onclick="selectPlatform('youtube',this)" data-plat="youtube"><span class="ptab-icon">▶</span> YouTube</button>
+      <button class="ptab" onclick="selectPlatform('instagram',this)" data-plat="instagram"><span class="ptab-icon">📸</span> Instagram</button>
+      <button class="ptab" onclick="selectPlatform('tiktok',this)" data-plat="tiktok"><span class="ptab-icon">🎵</span> TikTok</button>
+      <button class="ptab" onclick="selectPlatform('twitter',this)" data-plat="twitter"><span class="ptab-icon">🐦</span> Twitter/X</button>
+      <button class="ptab" onclick="selectPlatform('facebook',this)" data-plat="facebook"><span class="ptab-icon">👤</span> Facebook</button>
+      <button class="ptab" onclick="selectPlatform('other',this)" data-plat="other"><span class="ptab-icon">🌐</span> Other</button>
+    </div>
+
+    <div class="input-area">
+      <div class="input-label">
+        Paste URL <span class="plat-indicator" id="platLabel">YOUTUBE</span>
+      </div>
+      <div style="display:flex;gap:8px" class="input-row-inner">
+        <div class="url-wrap" style="flex:1">
+          <span class="url-icon" id="urlIcon">▶</span>
+          <input type="url" id="urlInput" placeholder="https://youtube.com/watch?v=..." autocomplete="off" spellcheck="false"/>
+          <button class="paste-btn" onclick="pasteURL()">PASTE</button>
+        </div>
+        <button class="go-btn" id="goBtn" onclick="analyzeURL()">
+          <span class="btn-spinner"></span>
+          <span class="btn-text">Analyze ↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="video-info-bar" id="videoInfoBar">
+      <div class="vi-thumb-placeholder" id="viThumbPlaceholder">🎬</div>
+      <img class="vi-thumb" id="viThumb" src="" alt="" style="display:none">
+      <div class="vi-info">
+        <div class="vi-title" id="viTitle">Video Title</div>
+        <div class="vi-meta">
+          <span id="viChannel"></span>
+          <span id="viDuration"></span>
+          <span id="viPlatform"></span>
+        </div>
+      </div>
+      <span class="vi-badge">✓ DETECTED</span>
+      <button class="vi-clear" onclick="clearVideo()" title="Clear">✕</button>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="section-label">Output Format</div>
+        <div class="format-tabs-sm" id="formatTabs">
+          <button class="ftab-sm audio active" onclick="switchFormat('mp3',this)">🎵 MP3</button>
+          <button class="ftab-sm audio" onclick="switchFormat('wav',this)">🎶 WAV</button>
+          <button class="ftab-sm video" onclick="switchFormat('mp4',this)">🎬 MP4</button>
+          <button class="ftab-sm video" onclick="switchFormat('webm',this)">📹 WEBM</button>
+          <button class="ftab-sm image" onclick="switchFormat('jpg',this)" id="tab-img" style="display:none">🖼 IMG</button>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" id="qualityLabel">Audio Quality</div>
+        <div class="quality-chips" id="qualityChips">
+          <button class="qchip" onclick="selectQ(this,'64kbps')">64k</button>
+          <button class="qchip" onclick="selectQ(this,'128kbps')">128k</button>
+          <button class="qchip" onclick="selectQ(this,'192kbps')">192k</button>
+          <button class="qchip sel" onclick="selectQ(this,'256kbps')">256k</button>
+          <button class="qchip" onclick="selectQ(this,'320kbps')">320k<span class="q-best">BEST</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="trim-section" id="trimSection">
+      <div class="trim-header" onclick="toggleTrim()">
+        <label class="trim-toggle">
+          <input type="checkbox" id="trimCheck"/>
+          <div class="toggle-track"></div>
+          <span>✂️ Trim / Clip section</span>
+        </label>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--text3)">OPTIONAL</span>
+      </div>
+      <div class="trim-body" id="trimBody">
+        <div class="trim-inner">
+          <div class="trim-inputs">
+            <div class="trim-field"><label>Start</label><input type="text" id="trimStart" placeholder="0:00" value="0:00"></div>
+            <div class="trim-field"><label>End</label><input type="text" id="trimEnd" placeholder="3:45" value="3:45"></div>
+          </div>
+          <div class="waveform-bar" id="waveformBar" onclick="scrubWaveform(event)">
+            <div class="waveform-visual" id="waveformVisual"></div>
+            <div class="waveform-range" id="waveRange" style="left:0%;right:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="convert-btn" id="convertBtn" onclick="startConversion()">
+      🎵 Convert & Download — Free
+    </button>
+
+    <div class="progress-area" id="progressArea">
+      <div class="prog-header">
+        <span class="prog-label" id="progLabel">Processing…</span>
+        <span class="prog-pct" id="progPct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-status" id="progStatus">Connecting…</div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-top">
+        <div class="result-thumb-wrap">
+          <div class="result-thumb-placeholder" id="resultThumbIcon">🎵</div>
+          <img id="resultThumbImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="result-body">
+          <div class="result-status">✓ READY</div>
+          <div class="result-title" id="resultTitle">File Ready</div>
+          <div class="result-meta-row" id="resultMeta"></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="dl-btn primary" onclick="doDownload()">⬇ Download File</button>
+        <button class="dl-btn secondary" onclick="copyShareLink()">🔗 Share Link</button>
+        <button class="dl-btn secondary" onclick="convertAnother()">↩ New</button>
+      </div>
+      <div class="audio-player" id="audioPlayer">
+        <div class="ap-row">
+          <button class="ap-play" id="apPlayBtn" onclick="apToggle()">▶</button>
+          <div class="ap-info">
+            <div class="ap-title" id="apTitle">Preview Audio</div>
+            <div class="ap-sub" id="apSub">MP3 · 256kbps</div>
+          </div>
+          <div class="ap-vol">
+            <span class="ap-vol-icon">🔊</span>
+            <input type="range" min="0" max="100" value="80" id="apVol">
+          </div>
+        </div>
+        <div class="ap-track" onclick="apSeek(event)">
+          <div class="ap-fill" id="apFill"></div>
+        </div>
+        <div class="ap-times">
+          <span id="apCurrent">0:00</span>
+          <span id="apTotal">0:00</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="platforms-section" id="platforms">
+  <h2 class="section-title">Works on Every Platform</h2>
+  <p class="section-sub">Paste any link — MaheshHub recognizes 45+ websites automatically</p>
+  <div class="platforms-grid">
+    <div class="plat-card" style="--plat-color:#ff0000;--card-grad1:rgba(255,0,0,.06);--card-grad2:rgba(255,0,0,.02)" onclick="selectPlatformByCard('youtube')">
+      <span class="plat-icon">▶</span>
+      <div class="plat-name">YouTube</div>
+      <div class="plat-desc">Videos, Shorts, Playlists</div>
+      <span class="plat-badge">MP3 · MP4 · 4K</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#e1306c;--card-grad1:rgba(225,48,108,.06);--card-grad2:rgba(193,53,132,.02)" onclick="selectPlatformByCard('instagram')">
+      <span class="plat-icon">📸</span>
+      <div class="plat-name">Instagram</div>
+      <div class="plat-desc">Reels, Posts, Stories</div>
+      <span class="plat-badge">MP4 · JPG · PNG</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#000000;--card-grad1:rgba(0,0,0,.05);--card-grad2:rgba(0,0,0,.02)" onclick="selectPlatformByCard('tiktok')">
+      <span class="plat-icon">🎵</span>
+      <div class="plat-name">TikTok</div>
+      <div class="plat-desc">Videos, no watermark</div>
+      <span class="plat-badge">MP4 · MP3</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#1da1f2;--card-grad1:rgba(29,161,242,.06);--card-grad2:rgba(29,161,242,.02)" onclick="selectPlatformByCard('twitter')">
+      <span class="plat-icon">🐦</span>
+      <div class="plat-name">Twitter / X</div>
+      <div class="plat-desc">Videos, GIFs, Images</div>
+      <span class="plat-badge">MP4 · GIF · JPG</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#1877f2;--card-grad1:rgba(24,119,242,.06);--card-grad2:rgba(24,119,242,.02)" onclick="selectPlatformByCard('facebook')">
+      <span class="plat-icon">👤</span>
+      <div class="plat-name">Facebook</div>
+      <div class="plat-desc">Videos, Reels</div>
+      <span class="plat-badge">MP4 · MP3</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#1ab7ea;--card-grad1:rgba(26,183,234,.06);--card-grad2:rgba(26,183,234,.02)" onclick="selectPlatformByCard('other')">
+      <span class="plat-icon">🎬</span>
+      <div class="plat-name">Vimeo</div>
+      <div class="plat-desc">HD & 4K videos</div>
+      <span class="plat-badge">MP4 · WEBM</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#e60023;--card-grad1:rgba(230,0,35,.06);--card-grad2:rgba(230,0,35,.02)" onclick="selectPlatformByCard('other')">
+      <span class="plat-icon">📌</span>
+      <div class="plat-name">Pinterest</div>
+      <div class="plat-desc">Videos, Images, Pins</div>
+      <span class="plat-badge">MP4 · PNG · JPG</span>
+    </div>
+    <div class="plat-card" style="--plat-color:#ff6600;--card-grad1:rgba(255,102,0,.06);--card-grad2:rgba(255,102,0,.02)">
+      <span class="plat-icon">🌐</span>
+      <div class="plat-name">+38 More</div>
+      <div class="plat-desc">Dailymotion, Twitch, Reddit, SoundCloud…</div>
+      <span class="plat-badge">ALL FORMATS</span>
+    </div>
+  </div>
+</section>
+
+<section class="features-section" id="features">
+  <div class="features-inner">
+    <h2 class="section-title">Why MaheshHub?</h2>
+    <p class="section-sub">Everything you need. Nothing you don't.</p>
+    <div class="features-grid">
+      <div class="feat-card" style="--fcolor:var(--red)"><span class="feat-icon">🎵</span><div class="feat-title">Crystal Audio</div><div class="feat-desc">Up to 320Kbps MP3 or lossless WAV. Every instrument preserved exactly as the creator intended.</div></div>
+      <div class="feat-card" style="--fcolor:var(--blue)"><span class="feat-icon">🎬</span><div class="feat-title">4K Video</div><div class="feat-desc">From 360p to 4K UHD. Tutorials, music videos, documentaries — all resolutions in MP4 or WEBM.</div></div>
+      <div class="feat-card" style="--fcolor:var(--violet)"><span class="feat-icon">🖼</span><div class="feat-title">Image Download</div><div class="feat-desc">Save Instagram posts, Pinterest pins, Twitter images in full resolution PNG or JPG.</div></div>
+      <div class="feat-card" style="--fcolor:var(--gold)"><span class="feat-icon">✂️</span><div class="feat-title">Trim & Clip</div><div class="feat-desc">Need just a chorus or a clip? Set start/end timestamps before converting.</div></div>
+      <div class="feat-card" style="--fcolor:var(--green)"><span class="feat-icon">🔒</span><div class="feat-title">Zero Tracking</div><div class="feat-desc">No accounts, no cookies, no analytics. Your URL stays private. Files deleted after 2 hours.</div></div>
+      <div class="feat-card" style="--fcolor:var(--orange)"><span class="feat-icon">⚡</span><div class="feat-title">Instant</div><div class="feat-desc">Most conversions finish in under 30 seconds. No queues, no wait rooms.</div></div>
+      <div class="feat-card" style="--fcolor:var(--cyan)"><span class="feat-icon">📱</span><div class="feat-title">All Devices</div><div class="feat-desc">Works on desktop, tablet, and mobile. No app to install, no software required.</div></div>
+      <div class="feat-card" style="--fcolor:var(--pink)"><span class="feat-icon">🌍</span><div class="feat-title">45+ Sites</div><div class="feat-desc">One tool for YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Pinterest and more.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="howto-section" id="howto">
+  <h2 class="section-title" style="text-align:center">How It Works</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div><div class="step-title">Copy the URL</div><div class="step-desc">Go to any supported site — YouTube, Instagram, TikTok, Twitter/X, Facebook, Pinterest, Vimeo. Copy the video, audio, or image URL from your browser.</div></div></div>
+    <div class="step"><div class="step-num">02</div><div><div class="step-title">Paste & Analyze</div><div class="step-desc">Select the platform tab, paste the URL, and click Analyze. MaheshHub detects the title, thumbnail, and available formats automatically.</div></div></div>
+    <div class="step"><div class="step-num">03</div><div><div class="step-title">Choose Format & Quality</div><div class="step-desc">Pick your output: MP3 or WAV for audio, MP4 or WEBM for video, JPG or PNG for images. Then choose your quality level.</div></div></div>
+    <div class="step"><div class="step-num">04</div><div><div class="step-title">Clip (Optional)</div><div class="step-desc">Enable the trim toggle to cut out a specific section — perfect for extracting just the chorus, a quote, or a highlight.</div></div></div>
+    <div class="step"><div class="step-num">05</div><div><div class="step-title">Convert & Download</div><div class="step-desc">Hit Convert. In seconds your file is ready. Click Download and it saves directly to your device. Done.</div></div></div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <h2 class="section-title" style="text-align:center;margin-bottom:32px">FAQ</h2>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is MaheshHub free? <span class="faq-arr">▾</span></button>
+    <div class="faq-a">100% free. No premium tier, no subscription, no credit card. Supported by optional community donations.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Which sites are supported? <span class="faq-arr">▾</span></button>
+    <div class="faq-a">YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Pinterest, Reddit, SoundCloud, Twitch clips, and 38+ more. Just paste any URL — MaheshHub auto-detects the platform.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can I download YouTube Shorts and Reels? <span class="faq-arr">▾</span></button>
+    <div class="faq-a">Yes. YouTube Shorts, Instagram Reels, TikTok videos all work. Paste the URL and the platform is detected automatically.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What audio quality should I pick? <span class="faq-arr">▾</span></button>
+    <div class="faq-a">256Kbps is ideal for most listeners. Choose 320Kbps if you plan to edit audio or want the absolute best. For casual mobile listening, 128Kbps saves storage space.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is my data private? <span class="faq-arr">▾</span></button>
+    <div class="faq-a">Yes. We don't log URLs, don't use tracking cookies, and don't store your data. Converted files are auto-deleted after 2 hours.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Why does analysis sometimes fail? <span class="faq-arr">▾</span></button>
+    <div class="faq-a">Private videos, DRM-protected content, geo-restricted videos, and live streams may not work. Age-gated content on YouTube also requires special handling. If a video fails, try a different URL format (e.g., use youtu.be short URL).</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span class="logo-dot"></span>MaheshHub</div>
+  <div class="footer-links">
+    <a href="#">About</a><a href="#faq">FAQ</a>
+    <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 MaheshHub · Free forever</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
